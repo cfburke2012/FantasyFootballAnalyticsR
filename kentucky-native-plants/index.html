@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northern Kentucky Native Perennial Picker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Northern Kentucky Native Perennial Picker</h1>
+      <p class="tagline">
+        Find native perennial wildflowers for Boone, Kenton, and Campbell County gardens.
+        Photos load live from Wikipedia.
+      </p>
+      <p id="result-count" class="count-line" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="filters" aria-label="Filters">
+      <div class="filter-group">
+        <label for="search-input">Search by name</label>
+        <input type="search" id="search-input" placeholder="e.g. Bluebell, Echinacea">
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Bloom time</span>
+        <div id="filter-bloom" class="checkbox-grid"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Flower color</span>
+        <div id="filter-color" class="checkbox-grid"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Soil type</span>
+        <div id="filter-soil" class="checkbox-grid"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Watering needs</span>
+        <div id="filter-water" class="checkbox-grid"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Sun exposure</span>
+        <div id="filter-sun" class="checkbox-grid"></div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Ecological guild</span>
+        <div id="filter-guild" class="checkbox-grid"></div>
+      </div>
+
+      <button type="button" id="reset-btn" class="reset-btn">Reset filters</button>
+    </aside>
+
+    <section id="plant-grid" class="plant-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Plant detail modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      Plant inventory based on the document
+      <em>"Ecological Analysis and Comprehensive Inventory of Native Perennial Flowers in Northern Kentucky."</em>
+      Always check with a local nursery or your county extension office before planting; some listed species
+      (orchids, lady's slippers, rare clovers) are protected and should only be obtained from ethical native-plant suppliers.
+    </p>
+  </footer>
+
+  <script src="plants.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
