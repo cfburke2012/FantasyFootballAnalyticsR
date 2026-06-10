@@ -1,0 +1,7 @@
+backend/cache/
+backend/**/__pycache__/
+frontend/node_modules/
+.pytest_cache/
+# The repo-root .gitignore excludes 'dist' globally; re-include the built
+# frontend so the app runs with a single command and no Node install.
+!frontend/dist/

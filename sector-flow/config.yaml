@@ -1,0 +1,61 @@
+# Sector Flow Tracker configuration.
+# Composite score weights and analytic parameters live here — edit and restart.
+
+composite_weights:
+  # Weighted z-scores; weights are normalized at runtime so they need not sum to 1.
+  dollar_flow: 0.30      # z-score of net signed dollar volume over the scoring lookback
+  cmf: 0.25              # z-score of Chaikin Money Flow (20-period)
+  obv_roc: 0.20          # z-score of OBV rate-of-change (net accumulation speed)
+  rs_momentum: 0.25      # z-score of relative-strength-vs-SPY momentum (rotation signal)
+
+# Bars shown per timeframe view.
+display_bars:
+  daily: 60
+  weekly: 52
+  monthly: 36
+
+# Lookback (bars) used to sum signed dollar flow for the composite score.
+flow_score_lookback:
+  daily: 10
+  weekly: 4
+  monthly: 3
+
+# OBV rate-of-change lookback (bars) per timeframe.
+obv_roc_lookback:
+  daily: 10
+  weekly: 4
+  monthly: 3
+
+# Window (bars) for the RRG normalization (RS-Ratio / RS-Momentum).
+rrg_window:
+  daily: 20
+  weekly: 14
+  monthly: 10
+
+# Trailing tail length (periods) drawn on the rotation quadrant.
+rrg_tail:
+  daily: 10
+  weekly: 8
+  monthly: 6
+
+# Divergence detection lookback (bars) and minimum absolute price move (%).
+divergence:
+  lookback: { daily: 15, weekly: 8, monthly: 6 }
+  min_price_move_pct: 2.0
+
+# Rolling window (bars) used for all time-series z-scores.
+zscore_window:
+  daily: 120
+  weekly: 52
+  monthly: 24
+
+# Cache freshness: refetch from Yahoo when cache is older than this many hours.
+cache_max_age_hours: 12
+
+# UI auto-refresh: re-pull from Yahoo every N minutes while the page is open
+# (0 disables). Yahoo data is ~15-minute delayed; polling faster than that
+# adds no information.
+auto_refresh_minutes: 15
+
+# Years of daily history to request (need ~8y for monthly CMF/z warm-up).
+history_years: 10
