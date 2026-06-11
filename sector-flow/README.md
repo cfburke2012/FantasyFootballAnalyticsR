@@ -52,6 +52,15 @@ anyway.
   share-count-based creation/redemption flow.
 - **Divergence flags** — automatic detection of price rising while money flow
   deteriorates (bearish) or price falling while money flows in (bullish).
+- **Holdings page** — double-click any sector (heatmap or leaderboard), or use
+  the ⊞ Holdings button in the drill-down, to open `#/holdings/<TICKER>`: the
+  ETF's constituents with fund weight and 1-day / 1-week / 1-month / YTD /
+  1-year price returns, sortable by any column, with the ETF itself and SPY
+  pinned on top as benchmarks. Constituents come from SSGA's published daily
+  holdings file (full list, no key needed), falling back to Yahoo's top-10
+  list, then to a clearly-labeled static demo snapshot when offline. Holding
+  prices are a batch yfinance download (2y daily closes, adjusted), cached
+  for 12h per sector.
 
 ## How each metric is computed
 
@@ -138,8 +147,10 @@ sector-flow/
 │   ├── sample_data.py       # deterministic offline dataset
 │   ├── metrics.py           # pure metric functions (no I/O — unit-testable)
 │   ├── analytics.py         # composes metrics into precomputed API payloads
+│   ├── holdings.py          # ETF constituents (SSGA → Yahoo top-10 → demo) + returns
 │   ├── app.py               # FastAPI: /api/meta, /api/dashboard/{tf},
-│   │                        #          /api/sector/{ticker}, /api/refresh
+│   │                        #          /api/sector/{ticker}, /api/holdings/{ticker},
+│   │                        #          /api/refresh
 │   ├── verify_resample.py   # aggregation spot-check (run it yourself)
 │   └── tests/               # pytest unit tests for metrics
 └── frontend/                # React + Recharts SPA (Vite); dist/ committed

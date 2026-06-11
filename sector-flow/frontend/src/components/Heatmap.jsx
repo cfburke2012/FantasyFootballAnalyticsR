@@ -13,12 +13,17 @@ export default function Heatmap({ dash, timeframe, onSelect }) {
       <div className="sub">
         Net signed dollar flow per {timeframe === 'daily' ? 'day' : timeframe === 'weekly' ? 'week' : 'month'},
         scaled by each sector's average dollar volume (±3 capped). Green = money in, red = money out.
-        Click a sector to drill down.
+        Click a sector to drill down; double-click for its holdings.
       </div>
       <div className="heatmap">
         {dash.heatmap.map((row) => (
           <div className="hm-row" key={row.ticker}>
-            <div className="hm-label" onClick={() => onSelect(row.ticker)} title={`Open ${row.name} drill-down`}>
+            <div
+              className="hm-label"
+              onClick={() => onSelect(row.ticker)}
+              onDoubleClick={() => { window.location.hash = `#/holdings/${row.ticker}`; }}
+              title={`Click: ${row.name} drill-down · Double-click: holdings & performance`}
+            >
               <span className="tk">{row.ticker}</span>
               <span className="nm">{row.name}</span>
             </div>

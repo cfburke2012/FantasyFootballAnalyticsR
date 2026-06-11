@@ -90,6 +90,16 @@ def sector(ticker: str, timeframe: str = "daily"):
     return detail
 
 
+@app.get("/api/holdings/{ticker}")
+def holdings_endpoint(ticker: str, force: bool = False):
+    import holdings as H
+
+    try:
+        return H.get_holdings_payload(ticker, source_mode=_store.source, force=force)
+    except KeyError:
+        raise HTTPException(404, f"'{ticker}' is not a tracked sector ETF")
+
+
 @app.post("/api/refresh")
 def refresh():
     _refresh(force=True)

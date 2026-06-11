@@ -186,5 +186,16 @@ table.lb tr.selected td { background: #1a2030; }
 .chart-box .ct { font-size: 11px; color: var(--muted); font-weight: 600; margin: 0 0 4px 10px; text-transform: uppercase; letter-spacing: 0.4px; }
 .note { color: var(--faint); font-size: 11px; margin-top: 6px; font-style: italic; }
 
+/* ---------- holdings page ---------- */
+.holdings-table th.sortable { cursor: pointer; user-select: none; }
+.holdings-table th.sortable:hover { color: var(--text); }
+.holdings-table td.ret-cell { min-width: 72px; }
+.holdings-table tr.bench-row td {
+  background: var(--panel-2); border-bottom: 1px solid var(--faint);
+  font-style: normal;
+}
+.w-cell { display: inline-flex; align-items: center; gap: 7px; justify-content: flex-end; }
+.w-bar { height: 8px; border-radius: 2px; opacity: 0.75; display: inline-block; }
+
 .loading { color: var(--muted); padding: 60px; text-align: center; font-size: 14px; }
 .error-box { color: var(--red); padding: 40px; text-align: center; }

@@ -5,13 +5,26 @@ import Leaderboard from './components/Leaderboard.jsx';
 import RRG from './components/RRG.jsx';
 import Divergences from './components/Divergences.jsx';
 import SectorDetail from './components/SectorDetail.jsx';
+import HoldingsPage from './components/HoldingsPage.jsx';
 
 const api = (p) => fetch(p).then((r) => {
   if (!r.ok) throw new Error(`${p} -> HTTP ${r.status}`);
   return r.json();
 });
 
+// Hash routing: '' -> dashboard, '#/holdings/XLK' -> holdings page.
+function parseHash() {
+  const m = window.location.hash.match(/^#\/holdings\/([A-Za-z]+)$/);
+  return m ? { page: 'holdings', ticker: m[1].toUpperCase() } : { page: 'dashboard' };
+}
+
 export default function App() {
+  const [route, setRoute] = useState(parseHash());
+  useEffect(() => {
+    const onHash = () => setRoute(parseHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   const [timeframe, setTimeframe] = useState('daily');
   const [meta, setMeta] = useState(null);
   const [dash, setDash] = useState(null);
@@ -50,6 +63,14 @@ export default function App() {
   }, [autoMin, onRefresh]);
 
   if (error) return <div className="error-box">Failed to load: {error}</div>;
+
+  if (route.page === 'holdings') {
+    return (
+      <div className="app">
+        <HoldingsPage ticker={route.ticker} />
+      </div>
+    );
+  }
 
   const source = meta?.data?.source;
 

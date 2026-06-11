@@ -63,6 +63,13 @@ export default function SectorDetail({ ticker, timeframe, onClose }) {
           rel vol {fmtX(last?.rel_volume)} · composite {fmtNum(last?.composite)}
         </span>
         <div className="spacer" style={{ flex: 1 }} />
+        <button
+          className="icon-btn"
+          onClick={() => { window.location.hash = `#/holdings/${ticker}`; }}
+          title="View this ETF's constituent holdings and their performance"
+        >
+          ⊞ Holdings
+        </button>
         <button className="icon-btn" onClick={onClose}>✕ Close</button>
       </div>
 

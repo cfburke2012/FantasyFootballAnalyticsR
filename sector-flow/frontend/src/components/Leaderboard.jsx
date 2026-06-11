@@ -35,7 +35,8 @@ export default function Leaderboard({ dash, selected, onSelect }) {
               key={s.ticker}
               className={`row ${selected === s.ticker ? 'selected' : ''}`}
               onClick={() => onSelect(s.ticker)}
-              title={`Composite ${fmtNum(s.composite)} · components: flow z ${fmtNum(s.components.dollar_flow)}, CMF z ${fmtNum(s.components.cmf)}, OBV z ${fmtNum(s.components.obv_roc)}, RS z ${fmtNum(s.components.rs_momentum)}`}
+              onDoubleClick={() => { window.location.hash = `#/holdings/${s.ticker}`; }}
+              title={`Composite ${fmtNum(s.composite)} · components: flow z ${fmtNum(s.components.dollar_flow)}, CMF z ${fmtNum(s.components.cmf)}, OBV z ${fmtNum(s.components.obv_roc)}, RS z ${fmtNum(s.components.rs_momentum)} · double-click for holdings`}
             >
               <td className="rank num">{s.rank}</td>
               <td className="name">
