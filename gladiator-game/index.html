@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOOD OF THE ARENA — Gladiator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Three.js is vendored locally under ./vendor so the game is fully self-contained (no network needed). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ============ MAIN MENU ============ -->
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <h1 class="title">BLOOD <span>OF THE</span> ARENA</h1>
+      <p class="subtitle">Ave, Imperator. Morituri te salutant.</p>
+
+      <div class="select-block">
+        <h2>Choose Your Gladiator</h2>
+        <div id="gladiator-list" class="card-row"></div>
+        <p id="gladiator-desc" class="desc"></p>
+      </div>
+
+      <div class="select-block">
+        <h2>Choose Your Armament</h2>
+        <div id="weapon-list" class="card-row"></div>
+        <p id="weapon-desc" class="desc"></p>
+      </div>
+
+      <button id="start-btn" class="blood-btn">ENTER THE COLOSSEUM</button>
+      <p class="controls-hint">
+        <b>WASD</b> move &nbsp;•&nbsp; <b>Mouse</b> look &nbsp;•&nbsp; <b>Left Click</b> attack
+        &nbsp;•&nbsp; <b>Right Click / Space</b> block &nbsp;•&nbsp; <b>Shift</b> dodge &nbsp;•&nbsp; <b>F</b> execute
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+
+    <div id="top-banner">
+      <div class="wave-label">WAVE</div>
+      <div id="wave-num">1</div>
+    </div>
+
+    <div id="enemy-bar-wrap" class="hidden">
+      <div id="enemy-name">MURMILLO</div>
+      <div class="bar-bg"><div id="enemy-bar" class="bar-fill enemy"></div></div>
+    </div>
+
+    <div id="player-stats">
+      <div class="stat">
+        <span class="stat-label">HEALTH</span>
+        <div class="bar-bg"><div id="health-bar" class="bar-fill health"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">STAMINA</span>
+        <div class="bar-bg"><div id="stamina-bar" class="bar-fill stamina"></div></div>
+      </div>
+    </div>
+
+    <div id="kill-count">KILLS: <span id="kills">0</span></div>
+    <div id="damage-flash"></div>
+    <div id="hit-marker"></div>
+    <div id="center-msg"></div>
+  </div>
+
+  <!-- ============ PAUSE / DEATH ============ -->
+  <div id="overlay" class="screen hidden">
+    <div class="menu-inner">
+      <h1 id="overlay-title" class="title small">PAUSED</h1>
+      <p id="overlay-text" class="subtitle"></p>
+      <button id="overlay-btn" class="blood-btn">RESUME</button>
+    </div>
+  </div>
+
+  <div id="loading" class="screen">
+    <div class="menu-inner"><h1 class="title small">FORGING THE ARENA…</h1></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
